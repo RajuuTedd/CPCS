@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPCS Revision Sheet</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap");
+      :root {
+        --bg: #0a0a0f;
+        --surface: #111118;
+        --border: #1e1e2e;
+        --accent: #00ff88;
+        --text: #e0e0e0;
+        --muted: #666680;
+        --m1: #94a3b8;
+        --m2: #4fc3f7;
+        --m3: #ffd166;
+        --m4: #ff6b35;
+        --m5: #c084fc;
+        --m6: #34d399;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        padding: 24px;
+      }
+      .header {
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 16px;
+        margin-bottom: 32px;
+      }
+      .header h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .header p {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      .strategy-box {
+        background: #0f1a14;
+        border: 1px solid var(--accent);
+        border-left: 4px solid var(--accent);
+        padding: 16px;
+        margin-bottom: 32px;
+        border-radius: 4px;
+      }
+      .strategy-box h3 {
+        color: var(--accent);
+        font-family: "Syne", sans-serif;
+        margin-bottom: 8px;
+      }
+      .pill {
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-block;
+        margin: 3px;
+      }
+      .mod-section {
+        margin-bottom: 40px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .mod-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .mod-badge {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 4px;
+        color: #000;
+      }
+      .mod-title {
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .mod-tags {
+        margin-left: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tag {
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid;
+        font-weight: 700;
+      }
+      .mod-body {
+        padding: 20px;
+        display: grid;
+        gap: 20px;
+      }
+      .section-block {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .section-label {
+        padding: 6px 14px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mark-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .section-content {
+        padding: 14px;
+      }
+      .def-grid {
+        display: grid;
+        gap: 8px;
+      }
+      .def-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        padding: 8px 10px;
+        background: var(--surface);
+        border-radius: 3px;
+        border-left: 3px solid var(--border);
+      }
+      .def-term {
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+        min-width: 200px;
+      }
+      .def-val {
+        color: #aaa;
+      }
+      .topic-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+      .topic-card:last-child {
+        margin-bottom: 0;
+      }
+      .topic-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .star {
+        color: #ffd166;
+      }
+      .four-points {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .point {
+        padding: 8px 10px;
+        border-radius: 3px;
+        font-size: 12px;
+      }
+      .point-label {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+        opacity: 0.7;
+      }
+      .p-what {
+        background: #0d1117;
+        border-left: 3px solid #4fc3f7;
+      }
+      .p-how {
+        background: #0d1117;
+        border-left: 3px solid #ffd166;
+      }
+      .p-why {
+        background: #0d1117;
+        border-left: 3px solid #ff6b35;
+      }
+      .p-example {
+        background: #0d1117;
+        border-left: 3px solid #00ff88;
+      }
+      .bullets {
+        list-style: none;
+        display: grid;
+        gap: 5px;
+      }
+      .bullets li::before {
+        content: "→ ";
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .five-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .five-block:last-child {
+        margin-bottom: 0;
+      }
+      .five-title {
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text);
+        font-size: 12px;
+      }
+      .c1 {
+        background: var(--m1);
+      }
+      .c2 {
+        background: var(--m2);
+      }
+      .c3 {
+        background: var(--m3);
+      }
+      .c4 {
+        background: var(--m4);
+      }
+      .c5 {
+        background: var(--m5);
+      }
+      .c6 {
+        background: var(--m6);
+      }
+      .t1 {
+        color: var(--m1);
+        border-color: var(--m1);
+      }
+      .t2 {
+        color: var(--m2);
+        border-color: var(--m2);
+      }
+      .t3 {
+        color: var(--m3);
+        border-color: var(--m3);
+      }
+      .t4 {
+        color: var(--m4);
+        border-color: var(--m4);
+      }
+      .t5 {
+        color: var(--m5);
+        border-color: var(--m5);
+      }
+      .t6 {
+        color: var(--m6);
+        border-color: var(--m6);
+      }
+      .b1 {
+        border-color: var(--m1) !important;
+      }
+      .b2 {
+        border-color: var(--m2) !important;
+      }
+      .b3 {
+        border-color: var(--m3) !important;
+      }
+      .b4 {
+        border-color: var(--m4) !important;
+      }
+      .b5 {
+        border-color: var(--m5) !important;
+      }
+      .b6 {
+        border-color: var(--m6) !important;
+      }
+      .footer {
+        margin-top: 32px;
+        padding: 16px;
+        background: #0f1a14;
+        border: 1px solid var(--accent);
+        border-radius: 4px;
+        text-align: center;
+      }
+
+      /* --- RESPONSIVE MEDIA QUERIES --- */
+      @media (max-width: 768px) {
+        body {
+          padding: 12px;
+        }
+
+        .header h1 {
+          font-size: 22px;
+        }
+
+        .mod-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .mod-tags {
+          margin-left: 0;
+        }
+
+        .mod-body {
+          padding: 12px;
+        }
+
+        .def-item {
+          grid-template-columns: 1fr; /* Stack definitions vertically */
+          gap: 4px;
+        }
+
+        .def-term {
+          min-width: auto;
+          white-space: normal; /* Allow terms to wrap if they are long */
+        }
+
+        .four-points {
+          grid-template-columns: 1fr; /* Stack the 4 points vertically instead of 2x2 */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>CPCS — FINAL REVISION SHEET</h1>
+      <p>
+        Cognitive Psychology in Cybersecurity · Max L4 paper · Read once now,
+        once tomorrow morning
+      </p>
+    </div>
+
+    <div class="strategy-box">
+      <h3>⚡ EXAM STRATEGY</h3>
+      <div style="color: #aaa; margin-top: 6px; line-height: 1.8">
+        <strong style="color: var(--accent)">Section 1 (2M × 5)</strong> — One
+        per mod, all 6 mods. Definitions only. Target 8–10 marks.<br />
+        <strong style="color: #ff6b35">Section 2 (5M × 4)</strong> — One per
+        mod, do any 4. Skip whichever you're weakest on.<br />
+        <strong style="color: #4fc3f7">Section 3 (10M × 3)</strong> — Questions
+        from Mod 2–6, do any 3. Deep prep on
+        <strong style="color: var(--m3)">Mod 3</strong>,
+        <strong style="color: var(--m4)">Mod 4</strong>,
+        <strong style="color: var(--m5)">Mod 5</strong>.
+      </div>
+      <div style="margin-top: 12px">
+        <span class="pill" style="background: var(--m3); color: #000"
+          >MOD 3 — FULL DEPTH</span
+        >
+        <span class="pill" style="background: var(--m4); color: #000"
+          >MOD 4 — FULL DEPTH</span
+        >
+        <span class="pill" style="background: var(--m5); color: #000"
+          >MOD 5 — FULL DEPTH</span
+        >
+        <span class="pill" style="background: var(--m2); color: #000"
+          >MOD 2 — DEFS + 5M</span
+        >
+        <span class="pill" style="background: var(--m6); color: #000"
+          >MOD 6 — DEFS + 5M</span
+        >
+        <span class="pill" style="background: var(--m1); color: #000"
+          >MOD 1 — DEFS ONLY</span
+        >
+      </div>
+    </div>
+
+    <div class="mod-section b1">
+      <div class="mod-header" style="background: #0d0d10">
+        <span class="mod-badge c1">MOD 1</span>
+        <span class="mod-title" style="color: var(--m1)"
+          >Foundations of Cognitive Processes — Definitions Only</span
+        >
+        <div class="mod-tags"><span class="tag t1">2M only</span></div>
+      </div>
+      <div class="mod-body">
+        <div class="section-block b1">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m1)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="section-content">
+            <div class="def-grid">
+              <div class="def-item" style="border-color: var(--m1)">
+                <span class="def-term">Cognitive Psychology</span
+                ><span class="def-val"
+                  >Study of mental processes — perception, attention, memory,
+                  decision-making. In cybersecurity: explains why humans make
+                  security mistakes and how attackers exploit mental
+                  weaknesses.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m1)">
+                <span class="def-term">System 1 vs System 2 Thinking</span
+                ><span class="def-val"
+                  >System 1 = fast, automatic, emotional, instinctive. System 2
+                  = slow, logical, deliberate, analytical. Attackers target
+                  System 1 — urgency and fear trigger automatic responses
+                  bypassing logical thinking.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m1)">
+                <span class="def-term">Cognitive Load</span
+                ><span class="def-val"
+                  >Amount of mental effort required to process information. High
+                  cognitive load = reduced attention to security cues = higher
+                  chance of falling for attacks. Overwhelmed users skip
+                  verification steps.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m1)">
+                <span class="def-term">Human Error Types</span
+                ><span class="def-val"
+                  >Slips = accidental wrong action (clicking wrong link). Lapses
+                  = memory failure (forgetting to log out). Mistakes = wrong
+                  decision with right intention. Violations = intentional
+                  rule-breaking (sharing password).</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m1)">
+                <span class="def-term">Information Processing Model</span
+                ><span class="def-val"
+                  >Stimulus → Perception → Attention → Memory → Decision →
+                  Response. Attackers manipulate each stage — fake stimuli,
+                  misdirect attention, exploit memory limitations to trigger
+                  wrong responses.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m1)">
+                <span class="def-term">Human-Centered Security Design</span
+                ><span class="def-val"
+                  >Designing security systems that account for human cognitive
+                  limitations. Makes secure behavior easy and insecure behavior
+                  difficult. Reduces reliance on perfect human vigilance.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-section b2">
+      <div class="mod-header" style="background: #050d14">
+        <span class="mod-badge c2">MOD 2</span>
+        <span class="mod-title" style="color: var(--m2)"
+          >Core Cognitive Processes — Perception, Attention, Memory,
+          Decision-Making</span
+        >
+        <div class="mod-tags">
+          <span class="tag t2">2M</span><span class="tag t2">5M</span>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="section-block b2">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m2)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="section-content">
+            <div class="def-grid">
+              <div class="def-item" style="border-color: var(--m2)">
+                <span class="def-term">Perception in Cybersecurity</span
+                ><span class="def-val"
+                  >How users interpret digital information. Attackers exploit
+                  perceptual weaknesses — spoofed URLs look legitimate, fake
+                  login pages mimic real ones, misspelled domains go
+                  unnoticed.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m2)">
+                <span class="def-term">Attention</span
+                ><span class="def-val"
+                  >Selective focus on specific stimuli. Limited resource — users
+                  miss security alerts when multitasking. Alert fatigue from too
+                  many notifications causes important warnings to be
+                  ignored.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m2)">
+                <span class="def-term">Memory and Password Security</span
+                ><span class="def-val"
+                  >Memory limitations cause users to create simple, reused
+                  passwords. Working memory can only hold ~7 items — complex
+                  password policies overwhelm users, leading to insecure
+                  workarounds like sticky notes.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m2)">
+                <span class="def-term">Risk Perception</span
+                ><span class="def-val"
+                  >Subjective judgment of threat likelihood and impact. Users
+                  systematically underestimate cyber risk — "it won't happen to
+                  me" optimism bias leads to unsafe behavior.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m2)">
+                <span class="def-term">Security Warning Fatigue</span
+                ><span class="def-val"
+                  >Desensitization from excessive security alerts and pop-ups.
+                  Users habitually dismiss warnings without reading them.
+                  Result: critical security notifications ignored alongside
+                  trivial ones.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m2)">
+                <span class="def-term">Problem-Solving in Cybersecurity</span
+                ><span class="def-val"
+                  >Applying structured thinking to identify, analyze, and
+                  resolve security threats. Critical for incident response —
+                  analysts must reason through novel attack scenarios without
+                  predefined solutions.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b2">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m2)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="five-block">
+              <div class="five-title">Perception and Phishing Attacks</div>
+              <ul class="bullets">
+                <li>
+                  Perception = how brain interprets visual/contextual
+                  information — easily fooled by superficial similarity
+                </li>
+                <li>
+                  Phishing exploits: spoofed sender addresses look legitimate at
+                  a glance, users perceive familiar logos/colors as trustworthy
+                </li>
+                <li>
+                  Homograph attacks: visually identical characters from
+                  different alphabets (rn vs m) fool visual perception
+                </li>
+                <li>
+                  Context manipulation: legitimate-looking email thread context
+                  lowers perceptual guard
+                </li>
+                <li>
+                  Countermeasures: email authentication (DMARC/SPF), visual
+                  indicators in browser, user training on URL inspection
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Attention Overload and Warning Fatigue
+              </div>
+              <ul class="bullets">
+                <li>
+                  Attention is selective and limited — cannot process all
+                  stimuli simultaneously
+                </li>
+                <li>
+                  Information overload in security environments: analysts face
+                  hundreds of alerts daily
+                </li>
+                <li>
+                  Habituation: repeated identical warnings become background
+                  noise — users stop reading them
+                </li>
+                <li>
+                  Result: critical security events missed among flood of
+                  low-priority notifications
+                </li>
+                <li>
+                  Solutions: adaptive alert prioritization, ML-based triage,
+                  reducing false positive rate, progressive disclosure of
+                  warnings
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Memory Limitations and Password Security
+              </div>
+              <ul class="bullets">
+                <li>
+                  Working memory capacity: ~7 items — complex passwords exceed
+                  this limit
+                </li>
+                <li>
+                  Result: password reuse across sites, simple predictable
+                  patterns, written-down credentials
+                </li>
+                <li>
+                  Long-term memory: older familiar passwords feel "safer" —
+                  users resist changing them
+                </li>
+                <li>
+                  Organizational impact: password policies that require
+                  complexity + frequent changes backfire
+                </li>
+                <li>
+                  Solutions: password managers, passphrase approach, SSO,
+                  biometric authentication remove memory burden
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-section b3">
+      <div class="mod-header" style="background: #14120a">
+        <span class="mod-badge c3" style="color: #000">MOD 3</span>
+        <span class="mod-title" style="color: var(--m3)"
+          >Reasoning, Decision-Making & Cognitive Biases</span
+        >
+        <div class="mod-tags">
+          <span class="tag t3">2M</span><span class="tag t3">5M</span
+          ><span class="tag t3">10M ✓</span>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="section-block b3">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m3)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="section-content">
+            <div class="def-grid">
+              <div class="def-item" style="border-color: var(--m3)">
+                <span class="def-term">Deductive Reasoning</span
+                ><span class="def-val"
+                  >General rule → specific conclusion. If all phishing emails
+                  have spoofed senders AND this email has a spoofed sender →
+                  this is phishing. Used to test specific cases against known
+                  attack signatures.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m3)">
+                <span class="def-term">Inductive Reasoning</span
+                ><span class="def-val"
+                  >Specific observations → general pattern. Analyst sees
+                  multiple similar attacks → identifies new attack
+                  pattern/signature. Foundation of threat intelligence and
+                  anomaly detection.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m3)">
+                <span class="def-term">Abductive Reasoning</span
+                ><span class="def-val"
+                  >Finding most likely explanation for incomplete evidence.
+                  "Unusual login + data transfer + odd hours = likely insider
+                  threat." Used in incident investigation when full picture is
+                  unavailable.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m3)">
+                <span class="def-term">Bounded Rationality</span
+                ><span class="def-val"
+                  >Humans make "good enough" decisions due to limited time,
+                  information, and cognitive capacity — not perfectly rational
+                  ones. Under pressure users choose satisfactory security
+                  shortcuts over optimal actions.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m3)">
+                <span class="def-term">Heuristics</span
+                ><span class="def-val"
+                  >Mental shortcuts for fast decision-making. Useful normally
+                  but exploitable — "this email looks official" heuristic
+                  bypasses careful verification. Speed of heuristic thinking =
+                  attacker's advantage.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m3)">
+                <span class="def-term">Confirmation Bias</span
+                ><span class="def-val"
+                  >Tendency to seek and favor information confirming existing
+                  beliefs. Security analyst who believes system is secure may
+                  dismiss anomalous alerts as false positives. Attacker exploits
+                  this by appearing normal initially.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m3)">
+                <span class="def-term">Risk Perception</span
+                ><span class="def-val"
+                  >Subjective assessment of threat probability and impact.
+                  Optimism bias = "I won't be targeted." Familiarity reduces
+                  perceived risk — users trust known brands even when spoofed.
+                  Mismatch between perceived and actual risk drives unsafe
+                  behavior.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b3">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m3)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="five-block">
+              <div class="five-title">
+                Three Types of Reasoning in Cybersecurity
+              </div>
+              <ul class="bullets">
+                <li>
+                  Deductive: apply known rule to specific case — matches attack
+                  signature to known malware family
+                </li>
+                <li>
+                  Inductive: observe multiple incidents → derive new threat
+                  pattern → build detection rule
+                </li>
+                <li>
+                  Abductive: incomplete evidence → most probable explanation →
+                  incident triage and attribution
+                </li>
+                <li>
+                  Analysts combine all three: deductive for known threats,
+                  inductive for new patterns, abductive for live investigations
+                </li>
+                <li>
+                  Weakness: all three can be manipulated — attacker breaks
+                  pattern to defeat inductive detection, plants misleading
+                  evidence to fool abductive reasoning
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Cognitive Biases and Their Security Impact
+              </div>
+              <ul class="bullets">
+                <li>
+                  Confirmation bias: dismiss anomalies that contradict belief
+                  system is secure — attacker exploits by behaving normally
+                  initially
+                </li>
+                <li>
+                  Framing effect: same risk presented differently causes
+                  different responses — "90% safe" vs "10% chance of breach"
+                  triggers different reactions
+                </li>
+                <li>
+                  Availability bias: recent memorable breaches cause
+                  overestimation of that threat type while neglecting others
+                </li>
+                <li>
+                  Overconfidence bias: "I can spot phishing" — users with this
+                  bias are statistically more likely to click malicious links
+                </li>
+                <li>
+                  Authority bias: compliance with perceived authority — fake CEO
+                  email bypasses normal skepticism entirely
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Bounded Rationality vs Rational Decision-Making
+              </div>
+              <ul class="bullets">
+                <li>
+                  Rational model: gather complete information → evaluate all
+                  options → choose optimal solution. Ideal but unrealistic under
+                  real conditions.
+                </li>
+                <li>
+                  Bounded rationality: limited time, incomplete info, cognitive
+                  constraints → "satisficing" = pick first good-enough option
+                </li>
+                <li>
+                  Security implication: under deadline pressure analyst accepts
+                  first plausible explanation for incident rather than
+                  investigating fully
+                </li>
+                <li>
+                  Attacker exploitation: create time pressure, information
+                  overload, complexity to force bounded rational decisions
+                </li>
+                <li>
+                  Mitigation: standardized playbooks reduce need for real-time
+                  rational decisions, checklists compensate for cognitive limits
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b3">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m3)"></span>10 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Cognitive Biases and Heuristics in
+                Cybersecurity
+                <span style="color: var(--m3); font-size: 10px"
+                  >(MOST LIKELY)</span
+                >
+              </div>
+              <div class="four-points">
+                <div class="point p-what">
+                  <div class="point-label">WHAT</div>
+                  Cognitive biases = systematic errors in thinking that deviate
+                  from rational judgment. Heuristics = mental shortcuts enabling
+                  fast decisions. Both evolved for efficiency but create
+                  predictable exploitable vulnerabilities in security contexts.
+                </div>
+                <div class="point p-how">
+                  <div class="point-label">HOW EACH BIAS IS EXPLOITED</div>
+                  Authority bias: fake CEO/IT emails trigger automatic
+                  compliance. Urgency bias: "act now or account deleted"
+                  activates System 1 fast thinking, bypasses verification.
+                  Confirmation bias: pre-existing trust in brand prevents
+                  scrutiny. Familiarity bias: spoofed familiar logos/interfaces
+                  lower guard. Framing effect: presenting malicious request as
+                  routine task reduces suspicion.
+                </div>
+                <div class="point p-why">
+                  <div class="point-label">WHY SO EFFECTIVE</div>
+                  These biases operate below conscious awareness — victim
+                  doesn't realize they're being exploited. Heuristics work 99%
+                  of the time in normal life so the brain doesn't question them.
+                  Time pressure and cognitive load amplify all biases
+                  simultaneously. No technical defense stops bias exploitation —
+                  only awareness and process design can.
+                </div>
+                <div class="point p-example">
+                  <div class="point-label">EXAMPLES + MITIGATION</div>
+                  2016 Google Docs phishing (2017 variant): exploited
+                  familiarity and authority bias — millions clicked. BEC
+                  (Business Email Compromise) scams use authority + urgency —
+                  $26B lost globally. Mitigation: bias awareness training,
+                  mandatory verification procedures for sensitive actions,
+                  multi-person approval for financial transactions, technical
+                  controls like MFA that don't rely on human judgment.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Reasoning Types + Decision-Making in
+                Cyber Defense
+                <span style="color: var(--m3); font-size: 10px"
+                  >(VERY LIKELY)</span
+                >
+              </div>
+              <div class="four-points">
+                <div class="point p-what">
+                  <div class="point-label">WHAT</div>
+                  Cybersecurity analysts use three reasoning modes
+                  simultaneously: deductive (rule-based), inductive
+                  (pattern-based), abductive (inference-based). Decision-making
+                  spans rational model (ideal) to bounded rationality
+                  (real-world). Understanding both improves analyst
+                  effectiveness and reveals manipulation vectors.
+                </div>
+                <div class="point p-how">
+                  <div class="point-label">HOW REASONING IS APPLIED</div>
+                  Deductive: known malware signature → match against sample →
+                  confirm threat. Inductive: multiple login anomalies from
+                  different systems → pattern = credential stuffing campaign →
+                  new detection rule. Abductive: unusual outbound traffic +
+                  privileged user account + after hours = most likely insider
+                  exfiltration. Bounded rationality in practice: SOC analyst
+                  under alert pressure accepts first plausible explanation →
+                  analyst bias.
+                </div>
+                <div class="point p-why">
+                  <div class="point-label">WHY IT MATTERS</div>
+                  Attackers design campaigns to defeat each reasoning type:
+                  mimic normal behavior to defeat inductive pattern detection,
+                  create false evidence trails to mislead abductive reasoning,
+                  use zero-day exploits that defeat deductive signature
+                  matching. Analyst who understands their own reasoning
+                  vulnerabilities is more resilient.
+                </div>
+                <div class="point p-example">
+                  <div class="point-label">EXAMPLE + MITIGATION</div>
+                  APT (Advanced Persistent Threat) groups specifically study
+                  analyst reasoning patterns to evade detection — slow,
+                  low-volume exfiltration defeats anomaly detection built on
+                  inductive reasoning. Mitigation: diverse analyst teams with
+                  different reasoning styles, AI augmentation to handle volume,
+                  structured analytical methodologies (SIEM correlation rules)
+                  that compensate for individual cognitive limits.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Mitigating Cognitive Biases in
+                Security
+              </div>
+              <div class="four-points">
+                <div class="point p-what">
+                  <div class="point-label">WHAT</div>
+                  Bias mitigation = designing systems, processes, and training
+                  that reduce impact of cognitive biases on security decisions.
+                  Goal: make secure behavior the path of least resistance so
+                  biases don't lead to insecure outcomes.
+                </div>
+                <div class="point p-how">
+                  <div class="point-label">HOW — MITIGATION STRATEGIES</div>
+                  Awareness training: teach users about specific biases and how
+                  attackers use them — reduces automatic compliance. Critical
+                  thinking protocols: verification checklists for sensitive
+                  actions override heuristic shortcuts. Technical controls: MFA,
+                  email authentication, approval workflows don't rely on human
+                  judgment. UX design: warning messages designed using cognitive
+                  psychology principles — specific, actionable, not crying wolf.
+                  Simulated phishing: controlled exercises build real-world
+                  pattern recognition.
+                </div>
+                <div class="point p-why">
+                  <div class="point-label">
+                    WHY TRAINING ALONE IS INSUFFICIENT
+                  </div>
+                  Biases are hardwired cognitive features not bugs — they cannot
+                  be fully eliminated through awareness alone. Under stress and
+                  time pressure trained users still revert to biased thinking.
+                  Training decay: without reinforcement, awareness fades within
+                  months. This is why technical controls that don't rely on
+                  human judgment are essential as backup.
+                </div>
+                <div class="point p-example">
+                  <div class="point-label">EXAMPLE + CONCLUSION</div>
+                  Google's internal anti-phishing program combined training +
+                  simulated phishing + technical email authentication — reduced
+                  click rate significantly but never to zero. Conclusion:
+                  effective bias mitigation requires layered approach —
+                  awareness (human layer) + process controls (organizational
+                  layer) + technical enforcement (system layer). No single
+                  measure is sufficient.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-section b4">
+      <div class="mod-header" style="background: #140a05">
+        <span class="mod-badge c4" style="color: #000">MOD 4</span>
+        <span class="mod-title" style="color: var(--m4)"
+          >Social Cognition, Human Factors & Social Engineering</span
+        >
+        <div class="mod-tags">
+          <span class="tag t4">2M</span><span class="tag t4">5M</span
+          ><span class="tag t4">10M ✓</span>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="section-block b4">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m4)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="section-content">
+            <div class="def-grid">
+              <div class="def-item" style="border-color: var(--m4)">
+                <span class="def-term">Social Engineering</span
+                ><span class="def-val"
+                  >Psychological manipulation of people into performing actions
+                  or divulging information. Targets human vulnerability not
+                  technical vulnerability. Techniques: phishing, pretexting,
+                  baiting, tailgating, spear phishing.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m4)">
+                <span class="def-term">Authority Bias in Phishing</span
+                ><span class="def-val"
+                  >Automatic compliance with perceived authority figures. Fake
+                  CEO emails ("pay this invoice immediately") exploit authority
+                  bias — employees comply without verification to avoid
+                  appearing insubordinate.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m4)">
+                <span class="def-term">Pretexting vs Tailgating</span
+                ><span class="def-val"
+                  >Pretexting = creating fabricated scenario to extract
+                  information (fake IT support call). Tailgating = physically
+                  following authorized person through secure door exploiting
+                  social courtesy.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m4)">
+                <span class="def-term">Usable Security</span
+                ><span class="def-val"
+                  >Designing security that is effective AND easy to use. If
+                  security is too burdensome users find workarounds that defeat
+                  its purpose. Balance between protection and usability is
+                  critical.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m4)">
+                <span class="def-term"
+                  >Organizational Vulnerability Factors</span
+                ><span class="def-val"
+                  >Poor security policies, lack of awareness training, complex
+                  systems creating confusion, weak security culture where
+                  violations are tolerated. These create systemic not just
+                  individual vulnerabilities.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m4)">
+                <span class="def-term">Slips vs Violations</span
+                ><span class="def-val"
+                  >Slip = unintentional error — clicking wrong attachment while
+                  multitasking. Violation = deliberate rule-breaking — sharing
+                  password for convenience. Different causes require different
+                  interventions.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b4">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m4)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="five-block">
+              <div class="five-title">
+                Social Engineering and Cognitive Bias Exploitation
+              </div>
+              <ul class="bullets">
+                <li>
+                  Trust exploitation: attackers build credibility through
+                  impersonation of legitimate entities (banks, IT, CEO)
+                </li>
+                <li>
+                  Fear and urgency: "your account will be suspended" triggers
+                  System 1 fast thinking, bypasses verification
+                </li>
+                <li>
+                  Authority influence: fake senior management requests leverage
+                  authority bias — subordinates comply automatically
+                </li>
+                <li>
+                  Reciprocity: attacker provides something useful first (fake
+                  helpful IT support) to build obligation to comply
+                </li>
+                <li>
+                  Social proof: "everyone in your department has already updated
+                  their credentials" exploits conformity tendency
+                </li>
+                <li>
+                  Example: 2017 Google Docs phishing — exploited trust in Google
+                  brand + urgency to gain OAuth permissions from millions
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">Usability vs Security Tradeoff</div>
+              <ul class="bullets">
+                <li>
+                  Over-engineered security creates friction → users find
+                  workarounds → security theater
+                </li>
+                <li>
+                  Complex password policies → users write passwords on sticky
+                  notes, use predictable patterns
+                </li>
+                <li>
+                  Excessive session timeouts → users stay logged in on shared
+                  computers to avoid re-authentication
+                </li>
+                <li>
+                  Too many security warnings → warning fatigue → all warnings
+                  ignored including critical ones
+                </li>
+                <li>
+                  Solution: design security that guides users toward secure
+                  behavior as the easy default — password managers, SSO,
+                  biometrics remove friction without reducing security
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Training and Mitigation for Human Error
+              </div>
+              <ul class="bullets">
+                <li>
+                  Awareness training: educate users on specific attack types and
+                  psychological triggers used
+                </li>
+                <li>
+                  Simulated phishing exercises: controlled attacks build real
+                  pattern recognition without real risk
+                </li>
+                <li>
+                  Gamification: interactive security training improves
+                  engagement and retention vs passive reading
+                </li>
+                <li>
+                  Role-based training: different threats for different roles —
+                  finance team needs BEC training, IT needs technical training
+                </li>
+                <li>
+                  Technical backstops: MFA, email authentication, approval
+                  workflows — don't rely solely on human vigilance
+                </li>
+                <li>
+                  Culture: psychological safety to report mistakes without
+                  punishment — near-miss reporting improves collective security
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b4">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m4)"></span>10 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Social Engineering + Psychological
+                Mechanisms + Mitigation
+                <span style="color: var(--m4); font-size: 10px"
+                  >(MOST LIKELY)</span
+                >
+              </div>
+              <div class="four-points">
+                <div class="point p-what">
+                  <div class="point-label">WHAT</div>
+                  Social engineering = manipulating human psychology rather than
+                  exploiting technical vulnerabilities. Succeeds because it
+                  targets cognitive processes that evolved for social trust —
+                  not for adversarial digital environments. Covers phishing,
+                  spear phishing, pretexting, baiting, tailgating.
+                </div>
+                <div class="point p-how">
+                  <div class="point-label">
+                    PSYCHOLOGICAL MECHANISMS EXPLOITED
+                  </div>
+                  Trust: attackers impersonate legitimate entities — brain's
+                  pattern matching accepts familiar logos/sender names as safe.
+                  Urgency/Fear: activates System 1 fast thinking — no time for
+                  System 2 verification. Authority: organizational hierarchy
+                  creates automatic compliance with perceived superiors.
+                  Reciprocity: prior helpful interaction creates sense of
+                  obligation. Scarcity: "limited time offer" or "one-time access
+                  window" pressures immediate action without thought.
+                </div>
+                <div class="point p-why">
+                  <div class="point-label">WHY HUMANS ARE THE WEAKEST LINK</div>
+                  95% of breaches involve human error (IBM report). Technical
+                  defenses can be perfect but one human compliance event
+                  bypasses all of them. Cognitive biases are hardwired — cannot
+                  be patched like software. Social trust is a feature of human
+                  psychology not a bug — attackers exploit a strength, not a
+                  weakness.
+                </div>
+                <div class="point p-example">
+                  <div class="point-label">EXAMPLE + MITIGATION</div>
+                  2016 US election phishing: spear phishing email to John
+                  Podesta exploited urgency + authority — campaign chairman
+                  clicked malicious link despite technical warning being
+                  present. Mitigation: layered approach — technical (email
+                  authentication DMARC/SPF/DKIM, MFA), organizational
+                  (verification procedures for sensitive requests, security
+                  culture), human (bias awareness training, simulated phishing).
+                  No single control sufficient — must address all three layers
+                  simultaneously.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Human Factors + Organizational
+                Weaknesses + Mitigation Framework
+              </div>
+              <div class="four-points">
+                <div class="point p-what">
+                  <div class="point-label">WHAT</div>
+                  Human factors in cybersecurity = the ways human cognitive,
+                  psychological, and organizational characteristics create
+                  security vulnerabilities. Beyond individual error — includes
+                  systemic organizational factors that make entire workforces
+                  vulnerable simultaneously.
+                </div>
+                <div class="point p-how">
+                  <div class="point-label">
+                    INDIVIDUAL + ORGANIZATIONAL FACTORS
+                  </div>
+                  Individual: cognitive load, stress, fatigue increase error
+                  rate. Cognitive biases cause predictable judgment failures.
+                  Limited attention means security competes with productivity.
+                  Organizational: unclear security policies create ambiguity
+                  about correct behavior. Complex systems increase cognitive
+                  load. Lack of training leaves users without threat recognition
+                  skills. Weak security culture normalizes violations —
+                  "everyone does it."
+                </div>
+                <div class="point p-why">
+                  <div class="point-label">
+                    WHY ORGANIZATIONAL FACTORS MATTER MORE
+                  </div>
+                  Individual training addresses one person at a time. Poor
+                  organizational factors create vulnerabilities at scale. A
+                  culture where reporting security concerns is punished
+                  guarantees breaches go unreported. Complex systems that force
+                  users to choose between productivity and security will always
+                  lose to productivity pressure.
+                </div>
+                <div class="point p-example">
+                  <div class="point-label">MITIGATION FRAMEWORK + EXAMPLE</div>
+                  Three-layer framework: (1) Individual — bias awareness
+                  training, cognitive load reduction via good UX, role-based
+                  security education. (2) Organizational — clear simple
+                  policies, psychological safety for reporting, security built
+                  into workflows not added on top. (3) Technical — controls that
+                  don't depend on human perfection: MFA, DLP, email filtering.
+                  Example: Target 2013 breach — vendor credentials compromised +
+                  no network segmentation = organizational failure not just
+                  human error. Conclusion: security posture = sum of human +
+                  organizational + technical controls.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-section b5">
+      <div class="mod-header" style="background: #0e0814">
+        <span class="mod-badge c5" style="color: #000">MOD 5</span>
+        <span class="mod-title" style="color: var(--m5)"
+          >Cognitive Modeling & Predictive Analytics in Cyber Defense</span
+        >
+        <div class="mod-tags">
+          <span class="tag t5">2M</span><span class="tag t5">5M</span
+          ><span class="tag t5">10M ✓</span>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="section-block b5">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m5)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="section-content">
+            <div class="def-grid">
+              <div class="def-item" style="border-color: var(--m5)">
+                <span class="def-term">Cognitive Modeling</span
+                ><span class="def-val"
+                  >Computational frameworks simulating human thought processes —
+                  perception, memory, reasoning. Used to predict both analyst
+                  behavior (improve defense) and adversary behavior (anticipate
+                  attacks).</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m5)">
+                <span class="def-term">ACT-R Architecture</span
+                ><span class="def-val"
+                  >Adaptive Control of Thought-Rational. Simulates how security
+                  analysts process alerts, retrieve relevant memories, and make
+                  decisions under pressure. Helps design better analyst
+                  interfaces and training.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m5)">
+                <span class="def-term">SOAR Architecture</span
+                ><span class="def-val"
+                  >State Operator And Result. Problem-solving cognitive
+                  architecture. Enables systems to reason through complex attack
+                  scenarios, apply operators to reach goal states. Used for
+                  adaptive threat response.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m5)">
+                <span class="def-term"
+                  >Predictive Analytics in Cyber Defense</span
+                ><span class="def-val"
+                  >Using ML, statistical models, data mining to forecast cyber
+                  threats before they occur. Shifts security from reactive
+                  (respond to attacks) to proactive (predict and prevent).
+                  Anomaly detection is core technique.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m5)">
+                <span class="def-term">Human-AI Teaming</span
+                ><span class="def-val"
+                  >Pairing human analyst intuition with AI's data processing
+                  speed. AI handles volume and pattern detection; human handles
+                  context, judgment, novel situations. Challenges:
+                  over-reliance, trust calibration, deskilling.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m5)">
+                <span class="def-term">Anomaly Detection</span
+                ><span class="def-val"
+                  >Identifying behavior deviating from established baseline.
+                  Statistical or ML-based. Detects novel attacks that
+                  signature-based systems miss. High false positive rate is main
+                  operational challenge.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b5">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m5)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="five-block">
+              <div class="five-title">ACT-R and SOAR in Cyber Defense</div>
+              <ul class="bullets">
+                <li>
+                  ACT-R: models analyst as information processor — declarative
+                  memory (facts), procedural memory (skills), perceptual-motor
+                  system
+                </li>
+                <li>
+                  ACT-R application: simulates how analyst attention is drawn to
+                  alerts, how memory retrieval affects threat recognition speed,
+                  how cognitive load impacts decision quality
+                </li>
+                <li>
+                  SOAR: problem-solving architecture — decomposes complex
+                  threats into sub-problems, applies operators, learns from
+                  experience
+                </li>
+                <li>
+                  SOAR application: automated incident response reasoning,
+                  adaptive threat scenarios for red team simulation
+                </li>
+                <li>
+                  Combined value: ACT-R improves human analyst workflow, SOAR
+                  enables intelligent automated response — both reduce reliance
+                  on perfect human performance
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Human-AI Teaming: Benefits and Challenges
+              </div>
+              <ul class="bullets">
+                <li>
+                  Benefits: AI processes thousands of alerts per second, humans
+                  provide contextual judgment and handle novel situations AI
+                  hasn't seen
+                </li>
+                <li>
+                  Complementary strengths: AI = speed, pattern matching,
+                  consistency. Human = creativity, ethical judgment, adversarial
+                  thinking
+                </li>
+                <li>
+                  Challenge 1: over-reliance — analysts accept AI decisions
+                  without scrutiny, automation bias causes missed nuanced
+                  threats
+                </li>
+                <li>
+                  Challenge 2: under-trust — analysts override correct AI
+                  recommendations due to distrust, defeating the purpose
+                </li>
+                <li>
+                  Challenge 3: deskilling — heavy AI reliance atrophies analyst
+                  skills, leaving teams vulnerable when AI systems fail
+                </li>
+                <li>
+                  Solution: explainable AI (XAI), regular AI-free drills to
+                  maintain human skills, calibrated trust training
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">
+                Ethical Considerations in Cognitive Models and AI
+              </div>
+              <ul class="bullets">
+                <li>
+                  Algorithmic bias: training data reflects historical patterns —
+                  may encode racial, gender, organizational biases into threat
+                  predictions
+                </li>
+                <li>
+                  Privacy concerns: behavioral analytics and continuous
+                  monitoring can cross into surveillance — employee privacy
+                  rights must be balanced
+                </li>
+                <li>
+                  Accountability gap: when AI makes wrong security decision,
+                  unclear who is responsible — human or system
+                </li>
+                <li>
+                  Black box problem: non-explainable AI decisions cannot be
+                  audited or challenged — critical in legal/compliance contexts
+                </li>
+                <li>
+                  Mitigation: explainable AI requirements, regular bias audits,
+                  clear human oversight policies, data minimization principles
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b5">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m5)"></span>10 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Cognitive Architectures ACT-R and
+                SOAR in Threat Response
+                <span style="color: var(--m5); font-size: 10px"
+                  >(MOST LIKELY)</span
+                >
+              </div>
+              <div class="four-points">
+                <div class="point p-what">
+                  <div class="point-label">WHAT</div>
+                  Cognitive architectures are computational models of human
+                  cognition that simulate how humans perceive, remember, reason,
+                  and decide. ACT-R and SOAR are the two primary frameworks
+                  applied in cybersecurity to model both analyst behavior and
+                  adversary decision patterns.
+                </div>
+                <div class="point p-how">
+                  <div class="point-label">HOW EACH WORKS IN CYBERSECURITY</div>
+                  ACT-R: models analyst as cognitive system with declarative
+                  memory (threat knowledge), procedural memory (response
+                  skills), and attention system. Simulates alert triage — how
+                  analyst decides which of 500 alerts to investigate first.
+                  Reveals cognitive bottlenecks in analyst workflow. SOAR:
+                  goal-oriented problem solver — given attack scenario, searches
+                  through operators to reach secure state. Learns from resolved
+                  incidents. Applied in automated incident response and red team
+                  adversary simulation for realistic attack modeling.
+                </div>
+                <div class="point p-why">
+                  <div class="point-label">WHY COGNITIVE MODELING MATTERS</div>
+                  Security tools are designed around system capabilities not
+                  human cognitive capabilities — creating dangerous gaps. ACT-R
+                  reveals that alert volume exceeds analyst cognitive capacity →
+                  alert fatigue is predictable and preventable through interface
+                  redesign. SOAR-based adversary modeling creates more realistic
+                  red team exercises than rule-based scripted attacks — finding
+                  vulnerabilities that scripted tests miss.
+                </div>
+                <div class="point p-example">
+                  <div class="point-label">EXAMPLE + LIMITATIONS</div>
+                  DARPA Cyber Grand Challenge used cognitive modeling to build
+                  autonomous cyber reasoning systems based on SOAR principles.
+                  ACT-R models used in research to optimize SOC dashboard design
+                  — reducing analyst response time by 30% in simulated
+                  environments. Limitations: high computational cost, requires
+                  large behavioral datasets, models human average not individual
+                  variation. Conclusion: cognitive architectures bridge gap
+                  between human psychology and cybersecurity system design.
+                </div>
+              </div>
+            </div>
+            <div class="topic-card">
+              <div class="topic-title">
+                <span class="star">★</span> Human-AI Teaming in Cyber Defense —
+                Benefits, Challenges, Ethics
+                <span style="color: var(--m5); font-size: 10px"
+                  >(VERY LIKELY)</span
+                >
+              </div>
+              <div class="four-points">
+                <div class="point p-what">
+                  <div class="point-label">WHAT</div>
+                  Human-AI teaming = collaborative model where AI systems handle
+                  data processing and pattern detection while human analysts
+                  provide judgment, context, and decision authority. Designed to
+                  multiply defensive capability beyond what either humans or AI
+                  can achieve alone.
+                </div>
+                <div class="point p-how">
+                  <div class="point-label">HOW IT WORKS IN PRACTICE</div>
+                  AI layer: SIEM + ML continuously monitors network, correlates
+                  events, generates prioritized alerts, predicts threat patterns
+                  via anomaly detection. Human layer: analyst reviews
+                  AI-prioritized alerts, applies contextual judgment ("is this
+                  anomaly a real threat or a scheduled maintenance task?"),
+                  makes final response decisions. Feedback loop: analyst
+                  decisions train AI to improve future prioritization —
+                  continuous learning system.
+                </div>
+                <div class="point p-why">
+                  <div class="point-label">CHALLENGES AND WHY THEY MATTER</div>
+                  Automation bias: analyst defers to AI recommendation even when
+                  instinct says otherwise — AI error goes unchallenged.
+                  Deskilling: analysts who rely heavily on AI lose independent
+                  threat analysis skills — team becomes fragile when AI fails.
+                  Trust calibration: neither over-trust (automation bias) nor
+                  under-trust (ignoring correct AI outputs) is optimal. Black
+                  box: analyst cannot explain why AI flagged something —
+                  problematic for compliance and incident reports.
+                </div>
+                <div class="point p-example">
+                  <div class="point-label">
+                    EXAMPLE + ETHICAL CONCERNS + CONCLUSION
+                  </div>
+                  Google Chronicle + human SOC analysts: AI handles
+                  petabyte-scale log analysis, humans handle investigation and
+                  response decisions. Ethical concerns: continuous behavioral
+                  monitoring of employees raises privacy concerns — where does
+                  security end and surveillance begin? Algorithmic bias in
+                  threat models may disproportionately flag certain user
+                  patterns. Conclusion: Human-AI teaming is the future of cyber
+                  defense but requires careful trust calibration, explainable
+                  AI, and maintained human skill investment to avoid creating
+                  new vulnerabilities while solving old ones.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-section b6">
+      <div class="mod-header" style="background: #050f0a">
+        <span class="mod-badge c6" style="color: #000">MOD 6</span>
+        <span class="mod-title" style="color: var(--m6)"
+          >HCI, Usability & Future Directions</span
+        >
+        <div class="mod-tags">
+          <span class="tag t6">2M</span><span class="tag t6">5M</span>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="section-block b6">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m6)"></span>2 MARK
+            DEFINITIONS
+          </div>
+          <div class="section-content">
+            <div class="def-grid">
+              <div class="def-item" style="border-color: var(--m6)">
+                <span class="def-term">HCI in Cybersecurity</span
+                ><span class="def-val"
+                  >Study of how user-system interaction and interface design
+                  impact security vulnerabilities. Poor HCI creates friction
+                  that leads to dangerous workarounds defeating security
+                  purpose.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m6)">
+                <span class="def-term">Poka-Yoke Principle</span
+                ><span class="def-val"
+                  >Error-proofing design concept — makes mistakes difficult or
+                  impossible through design. In security: confirmation dialogs
+                  for irreversible actions, input validation, automatic session
+                  timeouts. Makes correct behavior the default.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m6)">
+                <span class="def-term">User-Centered Design (UCD)</span
+                ><span class="def-val"
+                  >Design methodology that places user needs and cognitive
+                  limitations at center of system design. Security designed
+                  around how humans actually behave not how we wish they
+                  behaved.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m6)">
+                <span class="def-term">Hacker Profiles</span
+                ><span class="def-val"
+                  >Script kiddies (low skill, pre-built tools), organized
+                  cybercriminals (financial motivation), state-sponsored
+                  attackers (espionage/sabotage), hacktivists (ideological),
+                  malicious insiders (access + motivation).</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m6)">
+                <span class="def-term">Security Theater</span
+                ><span class="def-val"
+                  >Security measures that provide appearance of security without
+                  meaningful protection. Overly complex policies users bypass,
+                  excessive warnings users ignore — creates compliance illusion
+                  while actual risk remains.</span
+                >
+              </div>
+              <div class="def-item" style="border-color: var(--m6)">
+                <span class="def-term">Zero Trust in Future Security UX</span
+                ><span class="def-val"
+                  >Architecture where every access request is continuously
+                  verified regardless of location. Future UX trend: seamless
+                  continuous authentication via biometrics and behavioral
+                  analytics — security without visible friction.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-block b6">
+          <div class="section-label">
+            <span class="mark-dot" style="background: var(--m6)"></span>5 MARK
+            SKELETONS
+          </div>
+          <div class="section-content">
+            <div class="five-block">
+              <div class="five-title">HCI and Cybersecurity Vulnerability</div>
+              <ul class="bullets">
+                <li>
+                  Poor interface design forces users to choose between security
+                  and productivity — productivity always wins
+                </li>
+                <li>
+                  Unclear warning messages: vague "security error" with no
+                  actionable guidance leads to click-through behavior
+                </li>
+                <li>
+                  Complex authentication: password + token + CAPTCHA + security
+                  question = users find workarounds
+                </li>
+                <li>
+                  Good HCI principles: clear actionable warnings, progressive
+                  disclosure (details on demand), error prevention over error
+                  correction
+                </li>
+                <li>
+                  Poka-Yoke application: "Are you sure you want to send this
+                  email outside the organization?" prevents accidental data
+                  leakage
+                </li>
+                <li>
+                  Example: Chrome's red HTTPS warning redesign reduced user
+                  click-through on malicious sites by 30%
+                </li>
+              </ul>
+            </div>
+            <div class="five-block">
+              <div class="five-title">Hacker Profiling as Defense Strategy</div>
+              <ul class="bullets">
+                <li>
+                  Script kiddies: use automated tools, low sophistication —
+                  defended by basic patching and standard controls
+                </li>
+                <li>
+                  Organized cybercriminals: financially motivated, persistent,
+                  use phishing + malware — require layered defense and threat
+                  intelligence
+                </li>
+                <li>
+                  State-sponsored: high sophistication, long dwell time,
+                  specific targets — require advanced behavioral analytics and
+                  zero trust
+                </li>
+                <li>
+                  Hacktivists: ideologically motivated, target public-facing
+                  systems for DDoS and defacement — require robust availability
+                  controls
+                </li>
+                <li>
+                  Malicious insiders: legitimate access, hardest to detect —
+                  require behavioral analytics, least privilege, PAM
+                </li>
+                <li>
+                  Value of profiling: tailor defenses to likely attacker —
+                  different threat model = different control priority
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div
+        style="
+          color: var(--accent);
+          font-family: &quot;Syne&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 16px;
+          margin-bottom: 6px;
+        "
+      >
+        GOOD LUCK. YOU KNOW THIS STUFF.
+      </div>
+      <div style="color: var(--muted); font-size: 11px">
+        Section 3 → Mod 3 + Mod 4 + Mod 5 &nbsp;|&nbsp; Section 2 → pick easiest
+        4 &nbsp;|&nbsp; Section 1 → one def per mod, all 6
+      </div>
+    </div>
+  </body>
+</html>
